@@ -199,7 +199,7 @@ Metade desaparece silenciosamente. Então:
 O modelo aprendeu plantas de ~110 a ~320 px. Se o drone voou mais baixo e as
 plantas aparecem com 400 px ou mais, o detector fragmenta umas e perde outras,
 e a contagem e a triagem deixam de ser confiáveis. Aconteceu em 4 das 14 fotos
-de teste do voo de 10/11/2026. Nesse caso vem um aviso começando por *"as plantas
+de teste do voo de 10/11/2026. Nesse caso vem um aviso começando por *"As plantas
 aparecem com ~656px nesta foto"*: mostre-o junto do resultado.
 
 ---

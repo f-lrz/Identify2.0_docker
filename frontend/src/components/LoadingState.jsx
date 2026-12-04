@@ -100,7 +100,10 @@ function ResultadoImagem({ result, index, total, onPreview }) {
 
       {result?.avisos?.length > 0 && (
         <div className="mt-4 w-full rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-left text-sm text-amber-800">
-          {result.avisos.map((aviso) => <p key={aviso}>{aviso}</p>)}
+          {result.avisos.map((aviso) => (
+            // primeira letra maiuscula, mesmo que o aviso venha do backend em minuscula
+            <p key={aviso}>{aviso.charAt(0).toUpperCase() + aviso.slice(1)}</p>
+          ))}
         </div>
       )}
     </article>

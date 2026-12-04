@@ -243,8 +243,8 @@ menos confiança:
 
 | Aviso começa com... | O que aconteceu | O que fazer |
 |---|---|---|
-| *"as plantas aparecem com ~XXXpx nesta foto: o drone provavelmente voou mais baixo..."* | O drone estava baixo demais e as plantas ficaram grandes na foto. O sistema foi treinado com fotos mais altas, então ele **perde e corta plantas** | Use fotos da **altura de voo padrão**. Não confie na contagem dessa foto |
-| *"imagem de ... pequena demais..."* | A foto foi **reduzida** antes de chegar ao sistema (WhatsApp, e-mail, editor de imagem) | Envie o **arquivo original** do drone |
+| *"As plantas aparecem com ~XXXpx nesta foto: o drone provavelmente voou mais baixo..."* | O drone estava baixo demais e as plantas ficaram grandes na foto. O sistema foi treinado com fotos mais altas, então ele **perde e corta plantas** | Use fotos da **altura de voo padrão**. Não confie na contagem dessa foto |
+| *"Imagem de ... pequena demais..."* | A foto foi **reduzida** antes de chegar ao sistema (WhatsApp, e-mail, editor de imagem) | Envie o **arquivo original** do drone |
 
 ### Erros (tela "Erro na análise")
 

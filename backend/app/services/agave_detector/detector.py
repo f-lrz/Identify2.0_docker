@@ -208,7 +208,7 @@ class DetectorAgave:
 
         if max(w, h) < LARGURA_MINIMA_ESPERADA:
             avisos.append(
-                f"imagem de {w}x{h}: pequena demais. O modelo foi treinado em "
+                f"Imagem de {w}x{h}: pequena demais. O modelo foi treinado em "
                 f"fotos de 5472x3078, onde a planta tem ~130px. Numa imagem "
                 f"redimensionada as plantas ficam pequenas demais e a deteccao "
                 f"cai muito. Envie o arquivo ORIGINAL do drone."
@@ -226,7 +226,7 @@ class DetectorAgave:
                                               det[:, 3] - det[:, 1])))
             if lado > LADO_MEDIANO_MAXIMO:
                 avisos.append(
-                    f"as plantas aparecem com ~{lado:.0f}px nesta foto: o drone "
+                    f"As plantas aparecem com ~{lado:.0f}px nesta foto: o drone "
                     f"provavelmente voou mais baixo que o normal. O modelo foi "
                     f"treinado com plantas de ~110 a ~320px; aqui ele tende a "
                     f"fragmentar ou perder plantas, entao a contagem e a "
