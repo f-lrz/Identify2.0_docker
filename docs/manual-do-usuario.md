@@ -4,16 +4,22 @@ Este manual é para quem vai usar o IDENTIFY 2.0 pela primeira vez. Não é
 preciso saber nada de informática além de abrir um site e escolher arquivos no
 computador.
 
+A [seção 2](#2-instalar-e-ligar-o-sistema-do-zero) explica como instalar e
+ligar o sistema num computador novo, do zero até a página de entrada. Ela só
+precisa ser feita uma vez. Se o sistema já estiver ligado, vá direto para a
+[seção 3](#3-antes-de-começar).
+
 ## Sumário
 
 1. [O que o IDENTIFY 2.0 faz](#1-o-que-o-identify-20-faz)
-2. [Antes de começar](#2-antes-de-começar)
-3. [Passo a passo](#3-passo-a-passo)
-4. [Entendendo o resultado](#4-entendendo-o-resultado)
-5. [Avisos e erros](#5-avisos-e-erros)
-6. [Dicas para fotos melhores](#6-dicas-para-fotos-melhores)
-7. [Perguntas frequentes](#7-perguntas-frequentes)
-8. [Glossário](#8-glossário)
+2. [Instalar e ligar o sistema (do zero)](#2-instalar-e-ligar-o-sistema-do-zero)
+3. [Antes de começar](#3-antes-de-começar)
+4. [Passo a passo](#4-passo-a-passo)
+5. [Entendendo o resultado](#5-entendendo-o-resultado)
+6. [Avisos e erros](#6-avisos-e-erros)
+7. [Dicas para fotos melhores](#7-dicas-para-fotos-melhores)
+8. [Perguntas frequentes](#8-perguntas-frequentes)
+9. [Glossário](#9-glossário)
 
 ---
 
@@ -33,7 +39,139 @@ Você acessa o sistema pelo navegador, entrando com usuário e senha. Depois, po
 > *onde vale a pena olhar primeiro*. A confirmação de que uma planta está doente
 > é sempre feita por uma pessoa, em campo.
 
-## 2. Antes de começar
+## 2. Instalar e ligar o sistema (do zero)
+
+O IDENTIFY 2.0 roda dentro do **Docker**, um programa que liga o sistema
+inteiro (o site e a inteligência artificial) com um único comando, sem precisar
+instalar Python, bibliotecas ou modelos à mão. Esta seção é feita **uma vez
+só**, no computador que vai ficar com o sistema ligado. Os outros usuários
+apenas abrem o endereço no navegador.
+
+### O que o computador precisa ter
+
+| O que | Mínimo |
+|---|---|
+| **Sistema operacional** | Windows 10 (64 bits, atualizado) ou Windows 11. Também funciona em Linux e macOS, com os mesmos comandos |
+| **Memória (RAM)** | 8 GB. O sistema ligado usa cerca de 3 GB |
+| **Espaço livre em disco** | Cerca de 10 GB (Docker + sistema, que ocupa ~2,7 GB) |
+| **Internet** | Para baixar os programas e, na primeira vez, cerca de 1 GB de bibliotecas |
+| **Placa de vídeo** | Não precisa. O sistema roda só no processador |
+
+### Passo A — Instale o Docker Desktop
+
+1. Acesse **https://www.docker.com/products/docker-desktop/** e clique em
+   **Download for Windows**.
+2. Abra o arquivo baixado (*Docker Desktop Installer.exe*) e siga a instalação
+   com as opções padrão. Deixe marcada a opção **Use WSL 2** (é o que permite
+   ao Docker rodar no Windows).
+3. Se o instalador pedir, **reinicie o computador**.
+4. Abra o **Docker Desktop** pelo menu Iniciar e aceite os termos de uso. Não
+   é preciso criar conta: dá para pular o login.
+5. Espere aparecer **Engine running** no canto inferior esquerdo da janela do
+   Docker. O ícone da baleia também aparece perto do relógio do Windows.
+
+> Se o Docker avisar que o **WSL precisa ser atualizado**, abra o PowerShell
+> como administrador (botão direito no menu Iniciar → *Terminal
+> (Administrador)*), digite `wsl --update`, aperte Enter e reinicie o
+> computador.
+
+### Passo B — Baixe o sistema
+
+O sistema fica no GitHub, em **https://github.com/f-lrz/Identify2.0_docker**.
+Escolha um dos dois jeitos:
+
+- **Sem instalar mais nada (mais simples):** abra o endereço acima, clique no
+  botão verde **Code** e depois em **Download ZIP**. Abra a pasta Downloads,
+  clique com o botão direito no arquivo `Identify2.0_docker-main.zip`, escolha
+  **Extrair tudo** e extraia para a pasta **Documentos**.
+- **Com o Git** (se ele já estiver instalado, ou instalando pelo site
+  **https://git-scm.com/download/win**): abra o PowerShell e digite
+
+  ```
+  cd $HOME\Documents
+  git clone https://github.com/f-lrz/Identify2.0_docker.git
+  ```
+
+Os dois jeitos criam uma pasta com o sistema dentro de Documentos. Dentro dela
+deve haver o arquivo **docker-compose.yml** e as pastas `backend`, `frontend`
+e `docs`.
+
+### Passo C — Abra o terminal dentro da pasta do sistema
+
+1. No Explorador de Arquivos, entre na pasta do sistema (a que tem o
+   `docker-compose.yml`).
+2. Clique com o botão direito num espaço vazio da pasta e escolha **Abrir no
+   Terminal**. Outro jeito: clique na barra de endereço da pasta, apague o que
+   está escrito, digite `powershell` e aperte Enter.
+
+Abre uma janela preta ou azul, já posicionada na pasta certa.
+
+### Passo D — Ligue o sistema
+
+Com o Docker Desktop aberto (Passo A), digite no terminal e aperte Enter:
+
+```
+docker compose up -d --build
+```
+
+- **Na primeira vez, demora de 5 a 15 minutos**: o Docker baixa as bibliotecas
+  (cerca de 1 GB) e monta o sistema. Aparecem muitas linhas passando; é normal.
+- Quando terminar, as últimas linhas devem ser parecidas com:
+
+  ```
+  ✔ Container identify2-backend-1   Healthy
+  ✔ Container identify2-frontend-1  Started
+  ```
+
+  *Healthy* quer dizer que a inteligência artificial já foi carregada e está
+  pronta para analisar fotos.
+
+Para conferir a qualquer momento se o sistema está ligado, digite
+`docker compose ps`. Os dois itens devem aparecer como **Up**, e o backend
+como **(healthy)**:
+
+```
+NAME                   ...  STATUS
+identify2-backend-1    ...  Up 2 minutes (healthy)
+identify2-frontend-1   ...  Up 2 minutes
+```
+
+### Passo E — Abra o site e entre
+
+1. Abra o navegador (Chrome, Edge ou Firefox).
+2. Digite na barra de endereço **http://localhost:8080** e aperte Enter.
+3. Aparece a página de entrada do IDENTIFY 2.0. Entre com usuário **admin** e
+   senha **admin**, como mostra o
+   [Passo 1 da seção 4](#passo-1--abra-o-sistema-e-entre).
+
+**Para usar de outro computador da mesma rede:** no computador onde o sistema
+está ligado, abra o terminal, digite `ipconfig` e anote o número em
+*Endereço IPv4* (algo como `192.168.0.127`). Nos outros computadores, abra
+**http://192.168.0.127:8080** (trocando pelo número anotado). Se o Windows
+perguntar se permite o acesso do Docker à rede, clique em **Permitir**.
+
+### Ligar e desligar no dia a dia
+
+O Docker só precisa montar o sistema (o `--build`) na primeira vez. Depois:
+
+| O que fazer | Como |
+|---|---|
+| **Desligar o sistema** | No terminal, dentro da pasta do sistema: `docker compose down` |
+| **Ligar de novo** | Abra o Docker Desktop e, no terminal, dentro da pasta: `docker compose up -d` (leva menos de 1 minuto) |
+| **Depois de reiniciar o computador** | Basta abrir o Docker Desktop: o sistema volta sozinho, a não ser que tenha sido desligado com `docker compose down` |
+
+### Se algo der errado na instalação
+
+| Mensagem ou situação | O que fazer |
+|---|---|
+| *"O termo 'docker' não é reconhecido como nome de cmdlet..."* | O Docker Desktop não foi instalado, ou o terminal foi aberto antes da instalação. Feche o terminal e abra de novo |
+| *"error during connect ... dockerDesktopLinuxEngine"* | O Docker Desktop está fechado. Abra-o, espere o *Engine running* e repita o comando |
+| *"no configuration file provided: not found"* | O terminal não está na pasta do sistema. Refaça o Passo C |
+| *"ports are not available ... 8080"* | Outro programa já usa a porta 8080. Crie na pasta do sistema um arquivo `.env` com a linha `PORTA=9090`, rode `docker compose up -d` e use **http://localhost:9090** |
+| A página **não abre** logo depois de ligar | O sistema ainda está carregando a inteligência artificial. Espere 1 ou 2 minutos e confira com `docker compose ps` |
+| Mais detalhes técnicos | Veja o guia de operação, `docs/operacao-docker.md`, na pasta do sistema |
+
+## 3. Antes de começar
 
 Você vai precisar de:
 
@@ -42,10 +180,10 @@ Você vai precisar de:
 | **Um navegador** | Chrome, Edge ou Firefox, no computador |
 | **O endereço do sistema** | Nesta instalação: **http://localhost:8080**. De outro computador da rede, quem administra o sistema informa o endereço (algo como `http://192.168.0.127:8080`) |
 | **Usuário e senha** | Informados por quem administra o sistema. Nesta instalação: usuário **admin**, senha **admin** |
-| **As fotos originais do drone** | Arquivos JPG do jeito que saíram do drone, sem cortar, reduzir nem passar por WhatsApp (ver [seção 6](#6-dicas-para-fotos-melhores)) |
+| **As fotos originais do drone** | Arquivos JPG do jeito que saíram do drone, sem cortar, reduzir nem passar por WhatsApp (ver [seção 7](#7-dicas-para-fotos-melhores)) |
 | **Internet** | O visual da página é carregado da internet; sem ela, a página abre sem formatação |
 
-## 3. Passo a passo
+## 4. Passo a passo
 
 ### Passo 1 — Abra o sistema e entre
 
@@ -177,7 +315,7 @@ a página de entrada.
 Fechar a aba ou o navegador também encerra o acesso: na próxima vez, será
 preciso entrar de novo.
 
-## 4. Entendendo o resultado
+## 5. Entendendo o resultado
 
 ### A caixa vermelha e o número em cima dela
 
@@ -225,7 +363,7 @@ A contagem é uma **estimativa**: em testes, errou cerca de 5% para mais ou para
 menos numa foto típica. Plantas muito juntas ou cobertas por outras podem ser
 contadas juntas ou ficar de fora.
 
-## 5. Avisos e erros
+## 6. Avisos e erros
 
 ### Ao entrar no sistema
 
@@ -262,7 +400,7 @@ Clique em **Tentar novamente** para voltar à tela inicial e enviar de novo.
 Se várias fotos foram enviadas e uma delas der erro, **a análise para nessa
 foto**. Retire o arquivo com problema e envie as demais de novo.
 
-## 6. Dicas para fotos melhores
+## 7. Dicas para fotos melhores
 
 O sistema funciona melhor com fotos parecidas com as que ele viu no treino:
 
@@ -274,7 +412,7 @@ O sistema funciona melhor com fotos parecidas com as que ele viu no treino:
   sistema avisa. Muito alto, ficam pequenas demais.
 - **Com luz do dia.** Sombras fortes do fim da tarde atrapalham.
 
-## 7. Perguntas frequentes
+## 8. Perguntas frequentes
 
 **Esqueci o usuário ou a senha. O que faço?**
 Fale com quem administra o sistema. Nesta instalação, o usuário e a senha são
@@ -312,7 +450,7 @@ decisão do projeto.
 Mostra uma mensagem orientando a procurar o suporte. Em caso de dúvida, fale
 com quem administra o sistema.
 
-## 8. Glossário
+## 9. Glossário
 
 | Termo | Significado |
 |---|---|
